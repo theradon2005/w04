@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แบบฟอร์มลงทะเบียน</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 10px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px;
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ฟอร์มลงทะเบียนนักศึกษา</h2>
+    <form id="myForm">
+
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" id="fullname">
+
+        <label>อีเมล</label>
+        <input type="text" id="email">
+
+        <label>เบอร์โทรศัพท์</label>
+        <input type="text" id="phone">
+
+        <label>รหัสนักศึกษา</label>
+        <input type="text" id="studentId">
+
+        <label>อายุ</label>
+        <input type="number" id="age">
+
+        <label>รหัสผ่าน</label>
+        <input type="password" id="password">
+
+        <label>ยืนยันรหัสผ่าน</label>
+        <input type="password" id="confirmPassword">
+
+        <div id="message"></div>
+
+        <button type="submit">ส่งข้อมูล</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let fullname = document.getElementById("fullname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let studentId = document.getElementById("studentId").value.trim();
+    let age = document.getElementById("age").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    let message = document.getElementById("message");
+    message.innerHTML = "";
+
+    // Regular Expressions
+    let nameRegex = /^[A-Za-zก-๙\s]+$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let phoneRegex = /^[0-9]{10}$/;
+    let studentIdRegex = /^[0-9]{8}$/;
+    let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    // Validation
+    if (!nameRegex.test(fullname)) {
+        message.innerHTML = "<p class='error'>ชื่อไม่ถูกต้อง</p>";
+        return;
+    }
+
+    if (!emailRegex.test(email)) {
+        message.innerHTML = "<p class='error'>อีเมลไม่ถูกต้อง</p>";
+        return;
+    }
+
+    if (!phoneRegex.test(phone)) {
+        message.innerHTML = "<p class='error'>เบอร์โทรต้องมี 10 หลัก</p>";
+        return;
+    }
+
+    if (!studentIdRegex.test(studentId)) {
+        message.innerHTML = "<p class='error'>รหัสนักศึกษาต้องมี 8 หลัก</p>";
+        return;
+    }
+
+    if (age < 18) {
+        message.innerHTML = "<p class='error'>อายุต้องไม่น้อยกว่า 18 ปี</p>";
+        return;
+    }
+
+    if (!passwordRegex.test(password)) {
+        message.innerHTML = "<p class='error'>รหัสผ่านต้องมี 8 ตัวขึ้นไป มีตัวใหญ่ ตัวเล็ก และตัวเลข</p>";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.innerHTML = "<p class='error'>รหัสผ่านไม่ตรงกัน</p>";
+        return;
+    }
+
+    message.innerHTML = "<p class='success'>บันทึกข้อมูลสำเร็จ ✅</p>";
+});
+</script>
+
+</body>
+</html>
